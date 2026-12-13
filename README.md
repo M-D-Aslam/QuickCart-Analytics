@@ -1,6 +1,6 @@
 # Quick Commerce Business Analytics — Sales, Profitability, Customer Behaviour & Delivery Performance
 
-> **Synthetic Data Disclaimer**: All records in this project are 100% synthetic (derived from `data/raw/quick_commerce_analytics_50000_rows.csv`, simulating 50,000 orders from Jan–Oct 2026) for analytics portfolio demonstration. They do **not** contain real Zepto, Blinkit, or any company's actual customer transactions.
+> **Synthetic Data Disclaimer**: All records in this project are 100% synthetic and  simulating 50,000 orders from Jan–Oct 2026) for analytics portfolio demonstration. They do **not** contain real Zepto, Blinkit, or any company's actual customer transactions.
 
 ---
 
@@ -32,14 +32,11 @@ flowchart LR
     C --> D["SQL Feature Views (4 Views)"]
     D --> E["Python Feature Exports & 13 EDA Charts"]
     D --> F["Power BI Import Mode Star Schema (31 DAX Measures, 5 Pages)"]
-    C --> G["Automated Validation & Pytest (30 Checks)"]
-```
-
-*(See [architecture.md](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/docs/architecture.md) for full details.)*
+    C --> G["Automated Validation & Pytest (30 Checks)"
 
 ## 5. Folder Structure
 ```text
-Quick_commerse_practice/
+QuickCart-Analytics/
 ├── data/
 │   ├── raw/                  # quick_commerce_analytics_50000_rows.csv (untouched source)
 │   ├── processed/            # quick_commerce_cleaned.csv + 7 normalized CSVs
@@ -78,8 +75,8 @@ Quick_commerse_practice/
 │   ├── architecture.md
 │   ├── database_schema.md
 │   ├── data_dictionary.md
-│   ├── implementation_guide.md
-│   └── interview_questions.md
+│   └──implementation_guide.md
+│
 ├── tests/
 │   ├── test_data_generation.py
 │   ├── test_data_quality.py
@@ -93,8 +90,6 @@ Quick_commerse_practice/
 ## 6. Dataset & Database Schema
 - **Source**: `50,000` orders (`2026-01-01` to `2026-10-31`) across `8` cities, `240` dark stores, `50` SKUs (`10` categories), `12,265` customers, and `6` coupon codes.
 - **7 Normalized Tables in `QuickCommerceDB`**: `customers` (`12,265`), `products` (`50`), `discounts` (`6`), `orders` (`50,000`), `order_items` (`50,000`), `payments` (`50,000`), `deliveries` (`50,000`).
-- **4 SQL Views**: `vw_FactOrders`, `vw_FactOrderItems`, `vw_CustomerFeatures`, `vw_ProductFeatures`.
-- *(See [database_schema.md](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/docs/database_schema.md) and [data_dictionary.md](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/docs/data_dictionary.md).)*
 
 ## 7. Key KPI Definitions & Verified Results
 - **Canonical Revenue Policy**: Net merchandise sales after allocated discounts on `Delivered` orders only, excluding delivery/surge/packaging fees and taxes.
@@ -112,7 +107,6 @@ Quick_commerse_practice/
 | Repeat Customer Rate | `90.53%` (`10,993` of `12,143` active delivered) |
 
 ## 8. Power BI Dashboards (5 Report Pages)
-Configured in [Quick_Commerce_Analytics.pbip](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/powerbi/Quick_Commerce_Analytics.pbip) using Import Mode (`Sql.Database("localhost", "QuickCommerceDB")`), dual-fact Star Schema (`DimCustomers`, `DimProducts`, `DimDiscounts`, `DimDate`, `DimCity`, `FactOrders`, `FactOrderItems`), and 31 basic DAX measures:
 1. **Executive Overview** — Revenue, Delivered Orders, AOV, Profit, Margin %, Monthly Trend, City & Category splits, Order Status, Revenue vs Profit.
 2. **Product Analytics** — Top/Bottom SKUs, Category Revenue vs Profit, Category Margin %, Units Sold.
 3. **Customer Analytics** — Total/Repeat/New Customers, Repeat Rate %, Segment Profitability, Orders by City, Top Customers.
@@ -126,19 +120,7 @@ Configured in [Quick_Commerce_Analytics.pbip](file:///C:/Users/DELL/Desktop/Code
 4. **Expand Tier-2 Reach**: `66.28%` of revenue sits in Bengaluru/Mumbai/Delhi NCR, yet Ahmedabad (`₹177.9K`) maintains identical `~₹139` AOV.
 5. **Compress 56-Day Reorder Cadence & Recover Failed UPI**: Target 7–14 day replenishment nudges and instant UPI-retry flows (`1,550` failed UPI attempts).
 
-*(Full evidence-backed report in [final_report.md](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/reports/final_report.md).)*
 
-## 10. Installation & Execution Instructions
-1. Clone the repository and create `.venv`:
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-2. Copy `.env.example` to `.env` and confirm `SQL_SERVER=localhost` and `SQL_DATABASE=QuickCommerceDB`.
-3. Run the end-to-end Python + SQL pipeline (detailed in [implementation_guide.md](file:///C:/Users/DELL/Desktop/CodeBook/Quick_commerse_practice/docs/implementation_guide.md)).
-4. Open `powerbi/Quick_Commerce_Analytics.pbip` in Power BI Desktop, click **Refresh**, save `.pbix`, and capture screenshots into `reports/screenshots/`.
-
-## 11. Limitations & Future Improvements
+## 10. Limitations & Future Improvements
 - **Limitations**: Synthetic single-line-per-order structure in the 50k raw dataset; 10-month window (`Jan–Oct 2026`); no multi-item basket co-occurrence within single orders.
 - **Future Improvements**: Incremental SQL refresh scheduling, rider shift-level optimization modeling, cohort churn prediction in Python, and automated Power BI Service workspace publishing.
